@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Student Support</h2>
+
+<button onclick="login()">Login with Firebase Google</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAlivxcS2GWmWAR77aJRlWl5WW4ZN2ULvU",
+  authDomain: "unified-era-491609-f7.firebaseapp.com",
+  projectId: "unified-era-491609-f7",
+  storageBucket: "unified-era-491609-f7.firebasestorage.app",
+  messagingSenderId: "485890941579",
+  appId: "1:485890941579:web:a637e9bfe5c4b45e836a8e",
+  measurementId: "G-K9FTY8032C"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// 🔐 Initialize Auth
+const auth = getAuth();
+
+// Login function
+window.login = () => {
+  const provider = new GoogleAuthProvider();
+
+  signInWithPopup(auth, provider)
+    .then((result) => {
+      alert("Welcome " + result.user.email);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+};
+
+</script>
+
+</body>
+</html>
